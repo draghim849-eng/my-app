@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "modem-hero",
+      "description": "Minimalist modem tech visualization",
+      "imageUrl": "https://picsum.photos/seed/tech1/1200/400",
+      "imageHint": "network modem"
+    }
+  ]
+}

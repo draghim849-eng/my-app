@@ -1,0 +1,40 @@
+
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Una sessione di configurazione tecnica",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Un singolo messaggio nella conversazione",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["anonymous"]
+  },
+  "firestore": {
+    "/sessions/{sessionId}": {
+      "schema": "#/backend/entities/ChatSession",
+      "description": "Sessioni di chat dell'utente"
+    },
+    "/sessions/{sessionId}/messages/{messageId}": {
+      "schema": "#/backend/entities/ChatMessage",
+      "description": "Cronologia dei messaggi per sessione"
+    }
+  }
+}
